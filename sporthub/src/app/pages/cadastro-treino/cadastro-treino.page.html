@@ -1,0 +1,38 @@
+<ion-header>
+  <ion-toolbar color="primary">
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/tabs/treinos"></ion-back-button>
+    </ion-buttons>
+    <ion-title>Registrar Treino</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding">
+  <form [formGroup]="treinoForm" (ngSubmit)="salvar()">
+    <ion-item lines="full">
+      <ion-label position="stacked">Modalidade</ion-label>
+      <ion-select formControlName="modalidade" placeholder="Selecione a modalidade" required>
+        <ion-select-option *ngFor="let mod of modalidades" [value]="mod.nome">{{ mod.nome }}</ion-select-option>
+      </ion-select>
+    </ion-item>
+
+    <ion-item lines="full">
+      <ion-label position="stacked">Data</ion-label>
+      <ion-input type="date" formControlName="data" required></ion-input>
+    </ion-item>
+
+    <ion-item lines="full">
+      <ion-label position="stacked">Duração (minutos)</ion-label>
+      <ion-input type="number" formControlName="duracao" required></ion-input>
+    </ion-item>
+
+    <ion-item lines="full">
+      <ion-label position="stacked">Observações</ion-label>
+      <ion-textarea formControlName="observacoes" placeholder="Como foi o treino?"></ion-textarea>
+    </ion-item>
+
+    <ion-button expand="block" type="submit" [disabled]="treinoForm.invalid" class="ion-margin-top" color="success">
+      Salvar Treino
+    </ion-button>
+  </form>
+</ion-content>

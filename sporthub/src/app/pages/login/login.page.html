@@ -1,0 +1,37 @@
+<ion-header>
+  <ion-toolbar color="primary">
+    <ion-title>Login</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding">
+  <div class="login-container">
+    <div class="logo-area">
+      <ion-icon name="fitness" color="primary" style="font-size: 80px;"></ion-icon>
+      <h1>SportHub</h1>
+      <p>Gerencie seus treinos</p>
+    </div>
+
+    <form [formGroup]="loginForm" (ngSubmit)="onLogin()">
+      <ion-item lines="full">
+        <ion-label position="floating" aria-label="E-mail">E-mail</ion-label>
+        <ion-input type="email" formControlName="email" required></ion-input>
+      </ion-item>
+      
+      <ion-item lines="full">
+        <ion-label position="floating" aria-label="Senha">Senha</ion-label>
+        <ion-input type="password" formControlName="senha" required></ion-input>
+      </ion-item>
+
+      <ion-button expand="block" type="submit" [disabled]="loginForm.invalid" class="ion-margin-top">
+        Entrar
+      </ion-button>
+    </form>
+
+    <div class="ion-text-center ion-margin-top links">
+      <a routerLink="/esqueci-senha">Esqueci minha senha</a>
+      <br><br>
+      <a routerLink="/cadastro">Não tem uma conta? Cadastre-se</a>
+    </div>
+  </div>
+</ion-content>

@@ -1,0 +1,23 @@
+<ion-header>
+  <ion-toolbar color="primary">
+    <ion-title>Desempenho</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding">
+  <div class="ion-text-center ion-margin-bottom">
+    <h3>Evolução dos Treinos</h3>
+    <p>Minutos dedicados por modalidade</p>
+  </div>
+
+  <ion-card>
+    <ion-card-content>
+      <canvas id="evolucaoChart" width="400" height="400"></canvas>
+    </ion-card-content>
+  </ion-card>
+
+  <div *ngIf="semDados" class="ion-text-center ion-margin-top">
+    <p>Você ainda não possui treinos registrados para exibir o gráfico.</p>
+    <ion-button routerLink="/cadastro-treino" color="primary">Adicionar Treino</ion-button>
+  </div>
+</ion-content>

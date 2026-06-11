@@ -1,0 +1,35 @@
+<ion-header>
+  <ion-toolbar color="primary">
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/login"></ion-back-button>
+    </ion-buttons>
+    <ion-title>Cadastro</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding">
+  <div class="logo-area ion-text-center">
+    <h2>Criar Conta</h2>
+  </div>
+
+  <form [formGroup]="cadastroForm" (ngSubmit)="onCadastro()">
+    <ion-item lines="full">
+      <ion-label position="floating" aria-label="Nome">Nome Completo</ion-label>
+      <ion-input type="text" formControlName="nome" required></ion-input>
+    </ion-item>
+
+    <ion-item lines="full">
+      <ion-label position="floating" aria-label="E-mail">E-mail</ion-label>
+      <ion-input type="email" formControlName="email" required></ion-input>
+    </ion-item>
+    
+    <ion-item lines="full">
+      <ion-label position="floating" aria-label="Senha">Senha</ion-label>
+      <ion-input type="password" formControlName="senha" required></ion-input>
+    </ion-item>
+
+    <ion-button expand="block" type="submit" [disabled]="cadastroForm.invalid" class="ion-margin-top" color="success">
+      Cadastrar
+    </ion-button>
+  </form>
+</ion-content>

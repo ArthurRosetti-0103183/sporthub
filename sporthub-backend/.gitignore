@@ -1,0 +1,4 @@
+node_modules/
+sporthub.json
+sporthub.db
+.env
